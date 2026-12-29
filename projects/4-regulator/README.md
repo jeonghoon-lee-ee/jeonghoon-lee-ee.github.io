@@ -1,0 +1,45 @@
+# A voltage regulator, from schematic to test bench
+
+Chip design course, KAIST, team of two, September to December 2026. Cadence Virtuoso, Calibre, KiCad.
+
+With a partner, I designed a voltage regulator and a temperature sensor in a 0.18 µm process, from schematic to finished layout, and a circuit board for testing them.
+
+Once the layout was in the simulation, the regulator took more than twice as long to start: 4.3 µs instead of 1.9 µs. The cause was the wiring. The metal feeding the big output transistor had about as much resistance as the transistor itself, and its gate had picked up 0.84 pF of extra capacitance.
+
+On the bench, a chip with the same circuit read 40 to 50 mV low on the oscilloscope. That is about the scope's own error, so I checked with a multimeter. It read 1.500 V, within 1.3 mV of the simulation.
+
+![The bench, with the multimeter reading 1.500 V](figures/bench-1500mV.jpg)
+
+## Voltage regulator
+
+| | Simulation | Bench |
+|---|---|---|
+| Output with a 1.8 V supply | 1.5013 V | 1.500 V |
+| Lowest supply that still gives 1.5 V | about 1.56 V | about 1.6 V, in steps of 0.2 V |
+| Change in output for each volt of supply | 0.51 mV | 1.25 mV, from a single 1 mV step on the meter |
+
+![Output voltage against supply voltage](figures/output-vs-supply.png)
+
+With a 5 mA load, 78.5% of the input power reached the load. At 0.2 mA it was 41.6%, because the regulator's own current takes a bigger share.
+
+![Efficiency against load current](figures/efficiency-vs-load.png)
+
+## Temperature sensor
+
+The sensor is a ring oscillator that slows down as it warms up. Between 30 and 80 °C it lost 0.138 MHz per degree, against 0.136 in simulation.
+
+![Frequency from 30 to 80 °C](figures/sensor-30-to-80C.png)
+
+Between -20 and 20 °C the slope came out about 1.6 times steeper than simulated. I measured the surface of the board while it warmed up after cold spray, so the chip inside was probably colder than the reading.
+
+## Files
+
+| File | What was measured |
+|---|---|
+| [regulator-output-vs-supply.csv](measurements/regulator-output-vs-supply.csv) | Output from 0 to 2.4 V of supply, on a multimeter |
+| [regulator-output-vs-load.csv](measurements/regulator-output-vs-load.csv) | Output from 0.2 to 5 mA of load, on an oscilloscope that reads in 10 mV steps |
+| [regulator-efficiency.csv](measurements/regulator-efficiency.csv) | Voltage and current in and out. The oscilloscope reads about 30 mV low here |
+| [sensor-frequency-vs-temperature.csv](measurements/sensor-frequency-vs-temperature.csv) | Frequency from -20 to 80 °C, in two runs |
+| [sensor-frequency-vs-supply.csv](measurements/sensor-frequency-vs-supply.csv) | Frequency from 1.5 to 2.2 V of supply |
+
+The other plots are in `figures/`. The schematic and layout aren't here, because they were drawn with the chip maker's design kit.

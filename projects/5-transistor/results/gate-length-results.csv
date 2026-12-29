@@ -1,0 +1,4 @@
+gate_length_nm,threshold_V,on_current_uA_per_um,off_current_A_per_um,subthreshold_swing_mV_per_decade,on_off_ratio
+50,0.805,618,1.11e-14,124,5.5e10
+28,0.122,953,1.63e-08,169,5.9e4
+22,-0.557,1190,9.97e-06,314,1.2e2

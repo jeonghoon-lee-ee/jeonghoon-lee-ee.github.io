@@ -1,0 +1,4 @@
+program,checks_passed,cycles_without_cache,cycles_with_cache,read_hits,read_misses,write_hits,write_misses
+instruction test,26,57,50,1,0,0,1
+loop,17,467,222,22,0,9,3
+sort,40,66388,27587,4071,735,875,32

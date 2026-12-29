@@ -1,0 +1,12 @@
+run,board_surface_C,frequency_MHz
+warming up after cold spray,-20,70.43
+warming up after cold spray,-10,66.82
+warming up after cold spray,0,64.42
+warming up after cold spray,10,61.82
+warming up after cold spray,20,57.14
+cooling down after heat gun,30,55.45
+cooling down after heat gun,40,51.86
+cooling down after heat gun,50,50.34
+cooling down after heat gun,60,49.67
+cooling down after heat gun,70,49.12
+cooling down after heat gun,80,48.54
