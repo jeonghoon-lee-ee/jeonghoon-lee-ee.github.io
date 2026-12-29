@@ -6,6 +6,8 @@ Some car doors unlock when you touch the handle, and to a sensor, running water 
 
 I wrote a Python tool that plots both sensors live, recorded bare hands, gloves and water, and ran clustering on the data. One straight line could do the job of all three limits. I then moved the algorithm from Simulink into C firmware.
 
+**The algorithm has been approved for mass production from 2028, on cars with [flush door handles](https://www.hyundaimotorgroup.com/ko/tag/flush-door-handle).** These sit level with the body and come out when you need them.
+
 ![The handle on the bench, wired to the debugger that sends its readings to the computer](figures/bench.jpg)
 
 ## Why it takes two sensors
