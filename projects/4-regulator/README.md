@@ -24,6 +24,12 @@ With a 5 mA load, 78.5% of the input power reached the load. At 0.2 mA it was 41
 
 ![Efficiency against load current](figures/efficiency-vs-load.png)
 
+Before the layout, we sized the amplifier's transistors so that the feedback loop stays stable. In simulation it had 55 dB of gain and 61° of phase margin.
+
+| Loop gain and phase | Output against supply | Response to a step in the reference |
+|---|---|---|
+| ![Loop gain](figures/simulation-loop-gain.png) | ![Supply sweep](figures/simulation-supply-sweep.png) | ![Reference step](figures/simulation-reference-step.png) |
+
 ## Temperature sensor
 
 The sensor is a ring oscillator that slows down as it warms up. Between 30 and 80 °C it lost 0.138 MHz per degree, against 0.136 in simulation.
@@ -32,13 +38,19 @@ The sensor is a ring oscillator that slows down as it warms up. Between 30 and 8
 
 Between -20 and 20 °C the slope came out about 1.6 times steeper than simulated. I measured the surface of the board while it warmed up after cold spray, so the chip inside was probably colder than the reading.
 
+Noise on the supply moves the frequency too. With a 100 kHz ripple on it, the edges of the output spread over 7.2 ns. A 100 µF capacitor cut that to 0.6 ns.
+
+| Ripple on the supply | The same ripple, with a capacitor |
+|---|---|
+| ![Edges spread over 7.2 ns](figures/supply-ripple.jpg) | ![Edges within 0.6 ns](figures/supply-ripple-with-capacitor.jpg) |
+
 ## Test board
 
 My partner and I also designed a board for testing the chip, in KiCad. Each of the four supplies comes in on its own connector, with three 1 µF capacitors. That keeps the oscillator's noise away from the regulator, and lets the current of each part be measured on its own. A potentiometer acts as the load.
 
 ![The finished board, drawn by KiCad](figures/board.png)
 
-The [schematic](figures/board-schematic.png) is also here as [KiCad files](board).
+The [routing](figures/board-routing.png) and the [schematic](figures/board-schematic.png) are here too, and the schematic is also in [KiCad files](board).
 
 ## Files
 
@@ -50,4 +62,16 @@ The [schematic](figures/board-schematic.png) is also here as [KiCad files](board
 | [sensor-frequency-vs-temperature.csv](measurements/sensor-frequency-vs-temperature.csv) | Frequency from -20 to 80 °C, in two runs |
 | [sensor-frequency-vs-supply.csv](measurements/sensor-frequency-vs-supply.csv) | Frequency from 1.5 to 2.2 V of supply |
 
-The other plots are in `figures/`. The chip's own schematic and layout aren't here, because they were drawn with the chip maker's design kit.
+The other plots and photos are in `figures/`. The chip's own design files aren't here, because they were drawn with the chip maker's design kit.
+
+## Lab reports
+
+They are in English and Korean.
+
+| Report | What it covers |
+|---|---|
+| [Lab 5](reports/lab-05-regulator-design.pdf) | Designing the regulator and simulating it |
+| [Lab 9](reports/lab-09-board-schematic.pdf) | Drawing the test board's schematic |
+| [Lab 10](reports/lab-10-board-layout.pdf) | Laying out the test board |
+| [Lab 11](reports/lab-11-sensor-measurement.pdf) | Measuring the temperature sensor |
+| [Lab 12](reports/lab-12-regulator-measurement.pdf) | Measuring the regulator |

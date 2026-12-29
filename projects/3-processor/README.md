@@ -10,6 +10,8 @@ I built a RISC-V processor in Verilog, first as a simple version and then pipeli
 - Branch prediction with 64 entries and 2-bit counters. A wrong guess costs two cycles.
 - Cache with 8 lines of 16 bytes. Each address can go in only one line, and every store also goes to main memory.
 
+![What each pipeline stage does, and the bits passed between stages](figures/pipeline-stages.png)
+
 ![How the cache splits an address and finds a word](figures/cache-structure.png)
 
 ![The states of the cache controller](figures/cache-states.png)
@@ -48,4 +50,13 @@ I debugged it by reading waveforms. One bug was a cache controller that skipped 
 
 The numbers are clock cycles. Versions 1 to 3 use a memory that answers at once. Version 4 uses the slow one, where every trip takes eight cycles. Version 1 needs the fewest cycles, but each of them has to be long enough for a whole instruction.
 
-In each folder, `RISCV_TOP.v` is the processor and `riscv_control.v` decodes the instructions. The course set the processor's inputs and outputs, and provided the memory models, the register file and the test programs. Those files aren't here, and neither is the version without the cache, which I only used for comparison.
+In each folder, `RISCV_TOP.v` is the processor and `riscv_control.v` [decodes the instructions](figures/control-signals.png). Version 2 steps through [five states](figures/multi-cycle-states.png). The course set the processor's inputs and outputs, and provided the memory models, the register file and the test programs. Those files aren't here, and neither is the version without the cache, which I only used for comparison.
+
+## Lab reports
+
+| Report | What it covers |
+|---|---|
+| [Lab 3](reports/lab-3-single-cycle.pdf) | Version 1, one cycle for each instruction |
+| [Lab 4](reports/lab-4-multi-cycle.pdf) | Version 2, several cycles for each instruction |
+| [Lab 5](reports/lab-5-pipeline.pdf) | Version 3, with forwarding and branch prediction |
+| [Lab 6](reports/lab-6-cache.pdf) | Version 4, with hit rates and waveforms |

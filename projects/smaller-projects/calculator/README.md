@@ -10,3 +10,5 @@ The keypad has four rows and five columns. Pressing a key sets off an interrupt 
 | [stack.c](stack.c) | Holds numbers and operators until their turn, so 7 + 3 × 12 comes out as 43 |
 
 The course provided the rest: the screen code, the code that works out the answer, the header files, and the outline of these two files.
+
+The [lab report](report-korean.pdf) explains how it works. It is in Korean.
