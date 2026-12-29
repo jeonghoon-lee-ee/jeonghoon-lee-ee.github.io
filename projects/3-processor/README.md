@@ -56,7 +56,11 @@ In each folder, `RISCV_TOP.v` is the processor and `riscv_control.v` [decodes th
 
 | Report | What it covers |
 |---|---|
+| [Lab 1](reports/lab-1-alu.pdf) | Warm-up: a 16-bit arithmetic unit with 16 operations |
+| [Lab 2](reports/lab-2-vending-machine.pdf) | Warm-up: a [vending machine](warm-up/vending_machine.v) that moves between three states |
 | [Lab 3](reports/lab-3-single-cycle.pdf) | Version 1, one cycle for each instruction |
 | [Lab 4](reports/lab-4-multi-cycle.pdf) | Version 2, several cycles for each instruction |
 | [Lab 5](reports/lab-5-pipeline.pdf) | Version 3, with forwarding and branch prediction |
 | [Lab 6](reports/lab-6-cache.pdf) | Version 4, with hit rates and waveforms |
+
+The course provided the outline of the vending machine: its inputs and outputs, its prices and most of its variables. I wrote the three states and the outputs.
