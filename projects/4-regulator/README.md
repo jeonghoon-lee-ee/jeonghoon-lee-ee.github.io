@@ -4,7 +4,7 @@ Chip design course, KAIST, team of two, September to December 2026. Cadence Virt
 
 With a partner, I designed a voltage regulator and a temperature sensor in a 0.18 µm process, from schematic to finished layout, and a circuit board for testing them.
 
-Once the layout was in the simulation, the regulator took more than twice as long to start: 4.3 µs instead of 1.9 µs. The cause was the wiring. The metal feeding the big output transistor had about as much resistance as the transistor itself, and its gate had picked up 0.84 pF of extra capacitance.
+Once the layout was in the simulation, the regulator took more than twice as long to follow a step in its reference voltage: 4.3 µs instead of 1.9 µs. The cause was the wiring. The metal feeding the big output transistor had about as much resistance as the transistor itself, and its gate had picked up 0.84 pF of extra capacitance.
 
 On the bench, a chip with the same circuit read 40 to 50 mV low on the oscilloscope. That is about the scope's own error, so I checked with a multimeter. It read 1.500 V, within 1.3 mV of the simulation.
 
@@ -30,9 +30,25 @@ Before the layout, we sized the amplifier's transistors so that the feedback loo
 |---|---|---|
 | ![Loop gain](figures/simulation-loop-gain.png) | ![Supply sweep](figures/simulation-supply-sweep.png) | ![Reference step](figures/simulation-reference-step.png) |
 
+## Layout
+
+| Regulator | Whole chip |
+|---|---|
+| ![The regulator's layout, blurred](figures/layout-regulator.png) | ![The whole chip](figures/layout-whole-chip.png) |
+
+The ten large blocks are the regulator's output transistor, and the amplifier that controls it is on their left. On the chip, the regulator sits in the top left corner and the sensor in the top right. The course provided the ring of contact pads.
+
+A layout adds resistance and capacitance that the schematic doesn't have, so we simulated both circuits again with them. The sensor slowed down too, from about 19 ns to 21 ns for each cycle.
+
+| Regulator, after a step in its reference | Temperature sensor |
+|---|---|
+| ![The output takes 1.9 µs before layout and 4.3 µs after](figures/step-before-and-after-layout.png) | ![The sensor's output before and after layout](figures/sensor-before-and-after-layout.png) |
+
+In the plots, "presim" is before the layout and "postsim" is after.
+
 ## Temperature sensor
 
-The sensor is a ring oscillator that slows down as it warms up. Between 30 and 80 °C it lost 0.138 MHz per degree, against 0.136 in simulation.
+The sensor is a ring oscillator that slows down as it warms up. Between 30 and 80 °C it lost 0.138 MHz per degree, against 0.136 in simulation. The [simulated curve](figures/simulation-sensor-vs-temperature.png) covers -40 to 125 °C.
 
 ![Frequency from 30 to 80 °C](figures/sensor-30-to-80C.png)
 
@@ -66,12 +82,23 @@ The other plots and photos are in `figures/`. The chip's own design files aren't
 
 ## Lab reports
 
-They are in English and Korean.
+My partner and I wrote the reports together, and I wrote the prelabs on my own. They are in English and Korean.
 
-| Report | What it covers |
-|---|---|
-| [Lab 5](reports/lab-05-regulator-design.pdf) | Designing the regulator and simulating it |
-| [Lab 9](reports/lab-09-board-schematic.pdf) | Drawing the test board's schematic |
-| [Lab 10](reports/lab-10-board-layout.pdf) | Laying out the test board |
-| [Lab 11](reports/lab-11-sensor-measurement.pdf) | Measuring the temperature sensor |
-| [Lab 12](reports/lab-12-regulator-measurement.pdf) | Measuring the regulator |
+| Lab | Files | What it covers |
+|---|---|---|
+| 1 | [Report](reports/lab-01-inverter.pdf) | Sizing an inverter for balance and speed |
+| 2 | [Report](reports/lab-02-ring-oscillator.pdf), [prelab](reports/prelabs/prelab-02.pdf) | Building the ring oscillator and simulating it from -40 to 125 °C |
+| 3 | [Report](reports/lab-03-inverter-layout.pdf), [prelab](reports/prelabs/prelab-03.pdf) | Drawing an inverter's layout and checking it |
+| 4 | [Report](reports/lab-04-amplifier.pdf), [prelab](reports/prelabs/prelab-04.pdf) | Designing an amplifier with 38.9 dB of gain |
+| 5 | [Report](reports/lab-05-regulator-design.pdf), [prelab](reports/prelabs/prelab-05.pdf) | Designing the regulator and simulating it |
+| 6 | [Report](reports/lab-06-layout.pdf), [prelab](reports/prelabs/prelab-06.pdf) | Drawing the layout of the regulator and the sensor |
+| 7 | [Report](reports/lab-07-layout-simulation.pdf), [prelab](reports/prelabs/prelab-07.pdf) | Simulating both again with the layout included |
+| 8 | [Report](reports/lab-08-whole-chip.pdf), [prelab](reports/prelabs/prelab-08.pdf) | Putting the whole chip together and exporting it |
+| 9 | [Report](reports/lab-09-board-schematic.pdf), [prelab](reports/prelabs/prelab-09.pdf) | Drawing the test board's schematic |
+| 10 | [Report](reports/lab-10-board-layout.pdf), [prelab](reports/prelabs/prelab-10.pdf) | Laying out the test board |
+| 11 | [Report](reports/lab-11-sensor-measurement.pdf), [prelab](reports/prelabs/prelab-11.pdf) | Measuring the temperature sensor |
+| 12 | [Report](reports/lab-12-regulator-measurement.pdf), [prelab](reports/prelabs/prelab-12.pdf) | Measuring the regulator |
+
+In Labs 3 and 6 to 8, I blurred the layout and covered the lists of design rules, because the chip maker's design kit isn't public.
+
+Some headers in Labs 5 to 8 say January 2026. That date came with the course's template. We did the work from September to December 2026.
