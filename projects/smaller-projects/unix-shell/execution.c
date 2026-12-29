@@ -79,6 +79,7 @@ execute(DynArray_T oTokens, enum BuiltinType btype) {
                     else if(token->eType == TOKEN_REDOUT) rdout = TRUE;
                     i++;
                 }
+                cmd[length] = NULL; //execvp needs NULL after the last argument
                 if(execvp(cmd[0], cmd) < 0) {
                     errorPrint(cmd[0], SETUP);
                     errorPrint("No such file or directory", FPRINTF);
