@@ -339,11 +339,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 2rem
     <div class="words">
       <h2>A voltage regulator, from schematic to test bench</h2>
       <p>With a partner, I designed a voltage regulator and a temperature sensor in a 0.18&nbsp;&micro;m process, from schematic to finished layout, and a circuit board for testing them.</p>
-      <p>Once the layout was in the simulation, the regulator took more than twice as long to start. The cause was the wiring. The metal feeding the big output transistor had about as much resistance as the transistor itself, and its gate had picked up 0.84&nbsp;pF of extra capacitance.</p>
+      <p>Once the layout was in the simulation, the regulator took more than twice as long to follow a step in its reference voltage. The cause was the wiring. The metal feeding the big output transistor had about as much resistance as the transistor itself, and its gate had picked up 0.84&nbsp;pF of extra capacitance.</p>
       <p>On the bench, a chip with the same circuit read 40 to 50&nbsp;mV low on the oscilloscope. That is about the scope’s own error, so I checked with a multimeter. It read 1.500&nbsp;V, within 1.3&nbsp;mV of the simulation.</p>
       <figure class="fig bars">
         <table>
-          <caption>Regulator start-up time, simulated</caption>
+          <caption>Time for the regulator to follow a step, simulated</caption>
           <tr style="--v:.4419"><th scope="row">Schematic</th><td>1.9&nbsp;&micro;s</td></tr>
           <tr class="it" style="--v:1"><th scope="row">After layout</th><td>4.3&nbsp;&micro;s</td></tr>
         </table>

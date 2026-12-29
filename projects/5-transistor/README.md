@@ -6,6 +6,8 @@ I simulated a 28 nm-class transistor and changed one thing, the length of its ga
 
 The insulator under the gate was the cause. At 5 nm it was too thick for a gate that short, so the gate lost control of the current beneath it. Before trusting that answer, I checked the simulation itself: the currents balanced and every warning had an explanation.
 
+My [slides](slides.pdf) go through the whole project. I left out the textbook drawings on slide 3.
+
 ## Results
 
 | Gate length | Leakage when off | Current when on | Threshold voltage | Subthreshold swing |
