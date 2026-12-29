@@ -7,4 +7,4 @@
 | Spring 2025 | **Two calculators.** Built one on an 8-bit microcontroller and one from logic chips. | [calculator](calculator) |
 | Summer 2023 | **Speech clean-up.** Tested neural networks that remove noise from speech, at Smart Sound Systems Lab. | [speech-clean-up](speech-clean-up) |
 | 2023 | **Unix shell in C.** It starts programs, redirects their input and output, and handles signals. | [unix-shell](unix-shell) |
-| 2023 | **Customer database in C.** Hash tables look customers up by name or by ID. | |
+| 2023 | **Customer database in C.** Hash tables look customers up by name or by ID. | [customer-database](customer-database) |

@@ -9,7 +9,7 @@ My personal site, [jeonghoon-lee-ee.github.io](https://jeonghoon-lee-ee.github.i
 | [3. A RISC-V processor with a cache](projects/3-processor) | Verilog, lab reports, diagrams, cycle counts and waveforms |
 | [4. A voltage regulator, from schematic to test bench](projects/4-regulator) | Lab reports, simulations, the layout, bench measurements and the test board |
 | [5. Why a short transistor won't switch off](projects/5-transistor) | Simulation input, results, pictures and slides |
-| [Smaller projects](projects/smaller-projects) | A phase-locked loop model, two calculators, a Unix shell and speech clean-up results |
+| [Smaller projects](projects/smaller-projects) | A phase-locked loop model, two calculators, a Unix shell, a customer database and speech clean-up results |
 
 My CV is in [Jeonghoon_Lee_CV.pdf](Jeonghoon_Lee_CV.pdf).
 
