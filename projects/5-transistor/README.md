@@ -40,4 +40,8 @@ Arsenic makes the source and drain conduct. The process is the same in all three
 |---|---|---|
 | ![50 nm](figures/cross-section-50nm.png) | ![28 nm](figures/cross-section-28nm.png) | ![22 nm](figures/cross-section-22nm.png) |
 
-The simulation input isn't here, because later classes get the same project.
+## Simulation input
+
+[nmos_28nm.in](nmos_28nm.in) builds the transistor step by step, then sweeps the gate voltage. Setting `Lgate` to 0.050 or 0.022 gives the other two transistors.
+
+The course provided the grid, the starting wafer, the voltage sweep and a recipe for the process. I wrote the steps from the first gate oxide to the metal contacts.

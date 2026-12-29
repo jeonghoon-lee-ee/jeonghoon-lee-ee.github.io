@@ -37,4 +37,15 @@ I debugged it by reading waveforms. One bug was a cache controller that skipped 
 | [Write hit](figures/waveform-write-hit.png) | Updates the cache and writes the line to memory |
 | [Write miss](figures/waveform-write-miss.png) | Reads the line from memory, updates it, then writes it back |
 
-The Verilog isn't here, because later classes get the same assignment.
+## Verilog
+
+| Version | Instruction test | Loop | Sort |
+|---|---|---|---|
+| [1. One cycle for each instruction](verilog/1-single-cycle) | 27 | 73 | 9,408 |
+| [2. Several cycles for each instruction](verilog/2-multi-cycle) | 111 | 310 | 41,478 |
+| [3. Pipeline](verilog/3-pipeline) | 33 | 99 | 13,428 |
+| [4. Pipeline with the cache](verilog/4-pipeline-with-cache) | 50 | 222 | 27,587 |
+
+The numbers are clock cycles. Versions 1 to 3 use a memory that answers at once. Version 4 uses the slow one, where every trip takes eight cycles. Version 1 needs the fewest cycles, but each of them has to be long enough for a whole instruction.
+
+In each folder, `RISCV_TOP.v` is the processor and `riscv_control.v` decodes the instructions. The course set the processor's inputs and outputs, and provided the memory models, the register file and the test programs. Those files aren't here, and neither is the version without the cache, which I only used for comparison.

@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "LAB9_SYMBOLS") (type "KiCad") (uri "${KIPRJMOD}/LAB9_SYMBOLS.kicad_sym") (options "") (descr ""))
+)

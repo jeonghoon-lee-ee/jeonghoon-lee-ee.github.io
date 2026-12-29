@@ -1,0 +1,244 @@
+## 2026 Fall - KAIST - School of Electrical Engineering ##
+## Semiconductor IC Technology ##
+
+# 28 nm NMOSFET simulation code #
+
+# Command for ATHENA #
+
+GO ATHENA
+
+### --- Section.1 : define parameters --- ###
+set tox      = 0.005
+set Lgate   = 0.028
+set LSD     = 0.100
+set Laccess = 0.100
+set Lspacer = 0.025	
+
+set Ysurf   = -1.2
+# Temporary (dummy) gate oxide, lecture slide 12 : 1 - 2 nm
+set Tdummy  = 0.002
+# Dummy poly-Si gate height. Lecture slide 12 uses 25 nm. Changed to 50 nm so that
+# the TiSi2 formed on the poly top (<= ~11 nm Si consumption for 5 nm Ti) is fully
+# removed by the oxide CMP, leaving a 30 nm tall replacement gate (final figure ~30-40 nm).
+set Tpoly   = 0.050
+# Poly passivation oxide (slide 12: 800C 30 min O2, ~5 nm). Replaced by 2 nm deposited
+# oxide (FAQ: deposition allowed) so the 1.5 keV As LDD (Rp ~3-4 nm) is not blocked.
+set Tliner  = 0.002
+# Ti thickness for silicide (slide 18 : 5 nm)
+set Tti     = 0.005
+# Final gate height after CMP (gate / ILD-1 top level)
+set Hgate   = 0.030
+set Ycmp    = -1.2-$Hgate
+# ILD-1 (oxide fill) thickness before CMP, must be thicker than the dummy gate stack
+set Tild1   = 0.080
+# ILD-2 cap deposited on the gate before contact etch (slide 23)
+set Tild2   = 0.010
+set Ytop    = $Ycmp-$Tild2
+# Gate metal stack (slide 21): thin W work-function liner (replaces TiN/TaN/TiN, FAQ)
+# + Al overfill. Liner 3 nm keeps an Al core >= 6 nm wide even at tox=8 nm or Lgate=22 nm.
+set Twf     = 0.003
+set Tal     = 0.030
+# Contact W thickness - overfills the contact hole
+set Tw      = 0.030
+# Lateral coordinates (half structure, gate centre is the mirror axis)
+set Xg      = $LSD+$Laccess+$Lspacer
+set Xc      = $LSD+$Laccess+$Lspacer+$Lgate/2
+# S/D contact hole : centred in the LSD region, 40 nm wide
+set Xvia    = $LSD/2
+set Wvia    = 0.040
+set Xv1     = $Xvia-$Wvia/2
+set Xv2     = $Xvia+$Wvia/2
+# Implant doses (lecture slides 13, 14, 16) - knobs for Problems 2 and 4
+set Dhalo   = 5e12
+set Dldd    = 1e15
+set Dsd     = 3e15
+
+### --- Section.2 : Mesh Define --- ###
+# You can modify, but it is not recommended since difficult to re-define and opimize the Mesh #
+
+line x loc=0 spac=0.04
+line x loc=$LSD+$Laccess spac=0.004
+line x loc=$LSD+$Laccess+$Lspacer spac=0.002
+line x loc=$LSD+$Laccess+$Lspacer+$Lgate/2 spac=0.001
+
+line y loc=-1.2  spac=0.001
+line y loc=-1.15 spac=0.02
+line y loc=-1.0  spac=0.2
+
+### --- Section.3 : Initial Silicon substrate Define --- ###
+
+init silicon boron resistivity=11.5 orientation=100
+
+# Block.1 : p-WEll implant
+deposit oxide thick=0.010
+implant Boron dose=1e13 energy=3 tilt=7 rotation=0
+diffuse time=10 minutes temp=1000 nitro press=1.0
+
+# Block.2 : p-WEll Vth implant
+implant Boron dose=6e12 energy=5 tilt=7 rotation=0
+etch oxide dry thick=0.010
+
+# Block.3 : Gate Oxide
+# Temporary (dummy) gate oxide, 2 nm (slide 12). Deposition used instead of
+# re-oxidation (FAQ). The FINAL gate SiO2 ($tox) is formed later in Block.14.
+deposit oxide thick=$Tdummy divisions=4
+
+# Block.4 : Gate Poly-Si
+# Conformal dummy poly-Si layer (slide 12)
+deposit polysilicon thick=$Tpoly divisions=12
+
+# Block.5 : Gate Poly-Si Etch
+# Mask #6 : PR patterning -> anisotropic poly etch -> PR strip (slide 12)
+deposit photoresist thick=0.5
+etch photoresist left p1.x=$Xg
+etch polysilicon dry thick=$Tpoly+0.005
+etch oxide dry thick=$Tdummy+0.0005
+etch photoresist all
+# Poly passivation oxide (slide 12, replaced by a thin conformal deposition)
+deposit oxide thick=$Tliner divisions=2
+structure outf=S05_dummy_gate.str
+
+# Block.6 : Halo doping
+# B+ halo, 5 keV, tilt 25 deg (slide 13). Split into two opposite rotations
+# (dose/2 each) - "need for multiple angles", and the pocket is formed on the
+# gate side of this half cell whichever in-plane direction ATHENA tilts to.
+implant boron dose=$Dhalo*0.5 energy=5 tilt=25 rotation=0
+implant boron dose=$Dhalo*0.5 energy=5 tilt=25 rotation=180
+
+# Block.7 : LDD doping
+# As+ LDD / extension, 1e15, 1.5 keV, masked by the gate (slide 14)
+implant arsenic dose=$Dldd energy=1.5 tilt=0 rotation=0
+structure outf=S07_halo_ldd.str
+
+# Block.8 : Gate Spacer Deposition
+# Conformal Si3N4 spacer layer (slide 15)
+deposit nitride thick=$Lspacer divisions=10
+
+# Block.9 : Gate Spacer Etch
+# Anisotropic etch-back -> sidewall spacers, width ~ deposited thickness (slide 15)
+etch nitride dry thick=$Lspacer+0.003
+structure outf=S09_spacer.str
+
+# Block.10 : S/D doping
+# As+ S/D, 3e15, 3 keV, self-aligned to gate + spacer (slide 16)
+implant arsenic dose=$Dsd energy=3 tilt=7 rotation=0
+# Spike activation anneal 1000C, 20 ms (slide 17)
+method fermi compress
+diffuse time=0.02 seconds temp=1000 nitro press=1.0
+structure outf=S10_SD.str
+
+# Block.11 : Titanium Silicide formation
+# Strip the thin oxide on S/D + gate top, Ti 5 nm, react in N2, strip unreacted Ti (slide 18)
+etch oxide dry thick=$Tliner+0.001
+deposit titanium thick=$Tti divisions=3
+diffuse time=1 minutes temp=600 nitro press=1.0
+etch titanium all
+structure outf=S11_silicide.str
+
+# Block.12 : Oxide fill
+# Conformal SiO2 fill + CMP back to the gate (slide 19). CMP level is below the
+# TiSi2 formed on the poly top, so the dummy gate is fully exposed.
+deposit oxide thick=$Tild1 divisions=16
+etch oxide       above p1.y=$Ycmp
+etch nitride     above p1.y=$Ycmp
+etch tisix       above p1.y=$Ycmp
+etch polysilicon above p1.y=$Ycmp
+structure outf=S12_ILD_CMP.str
+
+# Block.13 : Dummy Gate & Oxide etch
+# Remove dummy poly gate, then the 2 nm dummy gate oxide (slides 19-20)
+etch polysilicon all
+etch oxide dry thick=$Tdummy+0.001
+structure outf=S13_gate_trench.str
+
+# Block.14 : Gate oxide & Metal formation
+# Final gate dielectric : conformal SiO2 of thickness tox (HfO2 -> SiO2, assignment)
+deposit oxide thick=$tox divisions=6
+# Work-function metal : thin conformal W liner (TiN/TaN/TiN -> W, FAQ / slide 21)
+deposit tungsten thick=$Twf divisions=3
+# Al overfills the gate trench (slide 21)
+deposit aluminum thick=$Tal divisions=10
+# Gate CMP back to the ILD level (slide 21)
+etch aluminum above p1.y=$Ycmp
+etch tungsten above p1.y=$Ycmp
+etch oxide    above p1.y=$Ycmp
+structure outf=S14_metal_gate.str
+
+# Block.15 : SD contact via formation
+# ILD-2 cap, contact hole etch down to TiSi2, W fill, W CMP (slide 23).
+# (TiN liner of the slide is omitted - W only, same as the gate stack.)
+deposit oxide thick=$Tild2 divisions=3
+etch oxide start x=$Xv1 y=$Ysurf-0.3
+etch oxide cont  x=$Xv1 y=$Ysurf+0.003
+etch oxide cont  x=$Xv2 y=$Ysurf+0.003
+etch oxide done  x=$Xv2 y=$Ysurf-0.3
+deposit tungsten thick=$Tw divisions=8
+etch tungsten above p1.y=$Ytop
+structure outf=S15_contact.str
+
+# Block.16 : Final MOSFET Structure Define #
+structure mirror right
+                			
+# Block.17 : Electrode define for ATLAS #
+# ELECTRODE turns one whole material region into an electrode (ATHENA manual).
+#   gate         -> W work-function liner at the gate centre, in the middle of its
+#                   bottom 3 nm (the metal that sits directly on the gate SiO2).
+#                   The Al fill sits inside the liner and is shielded by it.
+#   source/drain -> inside the W plugs, 10 nm below the plug top (y = -1.23, as in
+#                   the TA example). The previous run confirmed the plug bias reaches
+#                   the silicon through the TiSi2.
+#   substrate    -> backside (name must match 'contact name=substrate' in ATLAS)
+electrode name=gate x=$Xc y=$Ysurf-$tox-$Twf/2
+electrode name=source x=$Xvia y=$Ytop+0.010
+electrode name=drain x=2*$Xc-$Xvia y=$Ytop+0.010
+electrode name=substrate backside
+
+structure outf=MOSFET.str
+
+
+
+# Command for ATLAS #
+GO ATLAS
+
+# With ATLAS, you can analyze the device electrical characteristics, which you already engineered in ATHENA #
+# These codes will show you results of 'Vth' in UI window, and check the results immediately #
+
+mesh infile=MOSFET.str
+
+# Gate WF, Qss define #
+contact name=gate n.poly
+contact name=substrate
+interface qf=3e10
+
+# Use the CVT mobility model for MOS #
+models cvt srh print numcarr=2
+method newton
+solve init
+
+# Id-Vg curve with Vd = 1 V #
+solve vsubstrate=0 
+solve vdrain=0 vstep=0.01 vfinal=1 name=drain
+log outfile=IdVg_Vd1V.log
+solve vgate=0 vstep=-0.1 vfinal=-2 name=gate
+solve vgate=-2 vstep=0.1 vfinal=2.5 name=gate
+
+save outf=MOSFET_potential.str
+log off
+
+# Units: Vt [V] #
+extract name="vt_1V" x.val from curve(v."gate",abs(i."drain")) where y.val=1e-7
+# ---- [ADDED] extra figures of merit (FAQ : Ion = maximum drain current) ---- #
+# Units: Ion, Ioff [A/um], SS [mV/dec]
+extract name="Ion"  max(abs(i."drain"))
+extract name="Ioff" y.val from curve(v."gate",abs(i."drain")) where x.val=0.0
+extract name="Ion_Ioff" $"Ion"/$"Ioff"
+# SS averaged over two decades of subthreshold current (1e-10 -> 1e-8 A/um)
+extract name="vg_1e10" x.val from curve(v."gate",abs(i."drain")) where y.val=1e-10
+extract name="vg_1e8"  x.val from curve(v."gate",abs(i."drain")) where y.val=1e-8
+extract name="SS" 1000*($"vg_1e8"-$"vg_1e10")/2
+
+tonyplot MOSFET.str
+tonyplot IdVg_Vd1V.log
+tonyplot MOSFET_potential.str
+
+quit

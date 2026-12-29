@@ -32,6 +32,14 @@ The sensor is a ring oscillator that slows down as it warms up. Between 30 and 8
 
 Between -20 and 20 °C the slope came out about 1.6 times steeper than simulated. I measured the surface of the board while it warmed up after cold spray, so the chip inside was probably colder than the reading.
 
+## Test board
+
+My partner and I also designed a board for testing the chip, in KiCad. Each of the four supplies comes in on its own connector, with three 1 µF capacitors. That keeps the oscillator's noise away from the regulator, and lets the current of each part be measured on its own. A potentiometer acts as the load.
+
+![The finished board, drawn by KiCad](figures/board.png)
+
+The [schematic](figures/board-schematic.png) is also here as [KiCad files](board).
+
 ## Files
 
 | File | What was measured |
@@ -42,4 +50,4 @@ Between -20 and 20 °C the slope came out about 1.6 times steeper than simulated
 | [sensor-frequency-vs-temperature.csv](measurements/sensor-frequency-vs-temperature.csv) | Frequency from -20 to 80 °C, in two runs |
 | [sensor-frequency-vs-supply.csv](measurements/sensor-frequency-vs-supply.csv) | Frequency from 1.5 to 2.2 V of supply |
 
-The other plots are in `figures/`. The schematic and layout aren't here, because they were drawn with the chip maker's design kit.
+The other plots are in `figures/`. The chip's own schematic and layout aren't here, because they were drawn with the chip maker's design kit.
