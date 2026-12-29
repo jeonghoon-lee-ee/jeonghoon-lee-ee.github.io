@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeonghoon Lee</title>
+<meta name="description" content="Jeonghoon Lee, electrical engineering student at KAIST. Projects in transistors, circuits, processors, firmware and AI models.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Jeonghoon Lee">
+<meta property="og:description" content="Electrical engineering student at KAIST. Projects from a single transistor up to a language model.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%232B74AF' d='M0 0h20v4H0z'/%3E%3Cpath fill='%2321649D' d='M0 4h20v4H0z'/%3E%3Cpath fill='%23175387' d='M0 8h20v4H0z'/%3E%3Cpath fill='%230F4270' d='M0 12h20v4H0z'/%3E%3Cpath fill='%230A3056' d='M0 16h20v4H0z'/%3E%3Cpath fill='%23FFB550' d='M8 0h4v20H8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:DINish;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/dinish@6.0.0/files/dinish-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:DINish;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/dinish@6.0.0/files/dinish-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:DINish;font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/dinish@6.0.0/files/dinish-latin-800-normal.woff2) format("woff2")}
+
+:root{
+  --ink:#0C2033; --soft:#4A5B6B; --rule:#D3DBE2; --blue:#1261A6;
+  --wire:#FFB550; --copper:#B96B00; --bar:#6F8DA5;
+  --left:clamp(200px,29%,300px); --gap:clamp(1.5rem,4vw,2.5rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.55 DINish,"DIN Alternate",Bahnschrift,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,figure,table{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--blue);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+[tabindex="-1"]:focus{outline:0}
+[hidden]{display:none!important}
+.wrap{max-width:1072px;margin-inline:auto;padding-inline:clamp(20px,4vw,36px)}
+.js .view{display:none}
+.js .view.on{display:block}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding-block:1.5rem}
+.top a{color:inherit;text-decoration:none}
+.top a:hover,.top nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.top .name{font-weight:600}
+.js .at-home .name{visibility:hidden}
+.top nav{display:flex;gap:1.5rem}
+
+/* type */
+h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-.018em}
+h1 span{display:inline-block;color:var(--soft);font-size:.5em;font-weight:400;letter-spacing:0}
+h2{font-size:1.875rem;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+h3{font-size:1.375rem;font-weight:600;line-height:1.25;text-wrap:balance}
+p{text-wrap:pretty}
+.nb{white-space:nowrap}
+.soft{color:var(--soft);font-size:1rem;line-height:1.45}
+
+/* one grid for the whole site: a narrow left column and a wide right one */
+.pair{display:grid;grid-template-columns:var(--left) minmax(0,1fr);column-gap:var(--gap)}
+
+/* opening */
+.open{padding-block:clamp(1.5rem,5vw,3.5rem) clamp(3rem,7vw,5rem);row-gap:1.75rem}
+.open h1{grid-column:1/-1}
+.open .lead{max-width:36em;font-size:1.3125rem;line-height:1.5}
+.open .buttons{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.button{display:inline-block;padding:.65rem 1.25rem;border:2px solid var(--blue);font-weight:600;line-height:1.3;text-decoration:none}
+.button.full{background:var(--blue);color:#fff}
+.button:hover{border-color:var(--ink);color:var(--ink)}
+.button.full:hover{background:var(--ink);color:#fff}
+
+/* the five layers */
+.part{padding-bottom:clamp(3rem,7vw,5rem)}
+.part>h2{margin-bottom:1.25rem}
+.stack li{position:relative}
+.band{position:relative;overflow:hidden;color:#fff}
+.band svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.job .band{aspect-ratio:280/120}
+.band span{position:absolute;top:.6rem;left:.8rem;font-size:1rem;font-weight:600;line-height:1.2}
+.b1{background:#2B74AF}.b2{background:#21649D}.b3{background:#175387}.b4{background:#0F4270}.b5{background:#0A3056}
+.stack .say{display:flex;flex-direction:column;justify-content:center;min-height:8.75rem;padding-block:1rem;border-top:1px solid var(--rule)}
+.stack li:last-child .say{border-bottom:1px solid var(--rule)}
+.say h3 a{color:inherit;text-decoration:none}
+.say h3 a::after{content:"";position:absolute;inset:0}
+.stack li:hover h3 a{text-decoration:underline;text-decoration-thickness:2px}
+.say h3 a:focus-visible{outline:0}
+.stack li:has(a:focus-visible){z-index:1;outline:3px solid var(--blue);outline-offset:3px}
+.say p{margin-top:.2rem;max-width:36em}
+
+/* drawings */
+.l{fill:none;stroke:#fff;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.t{fill:#fff;fill-opacity:.22}
+.w{fill:none;stroke:var(--wire);stroke-width:3.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.c{fill:var(--wire)}
+
+/* dated rows */
+.rows li{padding-block:.8rem;border-top:1px solid var(--rule)}
+.rows li:last-child{border-bottom:1px solid var(--rule)}
+.rows .when{color:var(--soft)}
+.rows .what{max-width:38em}
+.rows b{font-weight:600}
+
+/* projects */
+.head{padding-block:clamp(1.5rem,5vw,3.5rem) clamp(1.75rem,4vw,2.5rem)}
+.head .button{margin-top:1.5rem}
+.job{padding-block:0 clamp(3rem,6vw,4.5rem);row-gap:1rem;scroll-margin-top:1.5rem}
+.job .soft{margin-top:.75rem}
+.job h2{font-size:1.625rem;font-weight:600;letter-spacing:0;text-wrap:balance}
+.words{max-width:36em}
+.words>*+*{margin-top:.9rem}
+.fig{max-width:27rem;margin-top:1.75rem}
+
+/* small charts are tables, so every number can be read without the picture */
+.fig table{width:100%;border-collapse:collapse}
+.fig caption{padding-bottom:.2rem;text-align:left;font-weight:600;line-height:1.35}
+.fig tr{display:grid;grid-template-columns:1fr auto;padding-top:.55rem;font-size:1rem;line-height:1.3}
+.fig th{font-weight:400;text-align:left}
+.fig td{padding:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.bars tr::after{content:"";grid-column:1/-1;width:calc(var(--v)*100%);height:14px;margin-top:.3rem;border-radius:0 4px 4px 0;background:var(--bar)}
+.bars tr.it::after{background:var(--copper)}
+.dots tr::after{content:"";grid-column:1/-1;height:14px;margin-top:.3rem;background:radial-gradient(circle at calc(7px + var(--v)*(100% - 14px)) 50%,var(--bar) 6.5px,transparent 7px),linear-gradient(var(--rule),var(--rule)) 0 50%/100% 1px no-repeat}
+.dots tr.it::after{background:radial-gradient(circle at calc(7px + var(--v)*(100% - 14px)) 50%,var(--copper) 6.5px,transparent 7px),linear-gradient(var(--rule),var(--rule)) 0 50%/100% 1px no-repeat}
+.six .set{grid-column:1/-1;display:flex;gap:7px;margin-top:.35rem}
+.six i{width:16px;height:16px;border:2px solid var(--bar);border-radius:50%}
+.six i.ok{background:var(--bar)}
+.six .it i{border-color:var(--copper);background:var(--copper)}
+.fig .soft{margin-top:.75rem}
+#cv .part{padding-bottom:clamp(2.25rem,5vw,3.25rem)}
+sup{font-size:.68em;line-height:0}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 2rem;padding-block:1.5rem 3rem;color:var(--soft);font-size:1rem}
+
+@media (max-width:700px){
+  .pair{grid-template-columns:minmax(0,1fr);row-gap:.15rem}
+  .open,.job{row-gap:1.25rem}
+  .stack .pair{grid-template-columns:92px minmax(0,1fr);column-gap:1rem}
+  .stack .say{min-height:11.25rem}
+  .stack .band svg{top:1.2rem;left:50%;width:306px;margin-left:-153px}
+  .stack .band span{top:.5rem;left:50%;transform:translateX(-50%);padding-inline:.3rem;background:inherit;font-size:.9375rem;white-space:nowrap}
+}
+</style>
+</head>
+<body class="at-home">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Each drawing is 280 by 120. The wire runs through all five at x=140 and on past the edges, so neighbours always join. -->
+  <symbol id="art-model" viewBox="0 0 280 120" overflow="visible">
+    <path class="t" d="M34 94.9h20V98H34zM58 85.9h20V98H58zM82 66h20v32H82zM106 40.4h20V98h-20zM154 40.4h20V98h-20zM178 66h20v32h-20zM202 85.9h20V98h-20zM226 94.9h20V98h-20z"/>
+    <path class="l" d="M20 89.5L28 89L36 88.2L44 86.9L52 84.9L60 82L68 77.9L76 72.5L84 65.8L92 58L100 49.3L108 40.5L116 32.4L124 25.8L132 21.5L140 20L148 21.5L156 25.8L164 32.4L172 40.5L180 49.3L188 58L196 65.8L204 72.5L212 77.9L220 82L228 84.9L236 86.9L244 88.2L252 89L260 89.5M20 98H260"/>
+    <path class="c" d="M130 28h20v70h-20z"/>
+    <path class="w" d="M140 98V600"/>
+  </symbol>
+  <symbol id="art-firmware" viewBox="0 0 280 120" overflow="visible">
+    <path class="l" d="M12 74c4-7 8-7 12 0s8 7 12 0s8-7 12 0s8 7 12 0c5-12 6-40 14-40s9 40 16 40h14M176 74h22V40h40v34h30"/>
+    <path class="l" d="M104 46h8M104 60h8M104 74h8M168 46h8M168 60h8M168 74h8"/>
+    <path class="t" d="M112 32h56v56h-56z"/>
+    <path class="l" d="M112 32h56v56h-56z"/>
+    <path class="w" d="M140 -480V600"/>
+    <path class="c" d="M128 48h24v24h-24z"/>
+  </symbol>
+  <symbol id="art-processor" viewBox="0 0 280 120" overflow="visible">
+    <path class="t" d="M22 40h48v50H22z"/>
+    <path class="l" d="M22 40h48v50H22zM22 50h48M22 60h48M22 70h48M22 80h48M70 65h12v41h38V90"/>
+    <path class="t" d="M208 40h50v11H208zM208 66h50v11H208z"/>
+    <path class="l" d="M208 40h50v50H208zM208 52.5h50M208 65h50M208 77.5h50M220.5 40v50M233 40v50M245.5 40v50M158 30V16h75v24"/>
+    <path class="c" d="M220.5 52.5H233V65H220.5zM245.5 77.5H258V90H245.5zM208 40h12.5v12.5H208z"/>
+    <path class="w" d="M140 -480V600"/>
+    <path class="c" d="M96 90h34l10-12l10 12h34l-20-60h-48z"/>
+  </symbol>
+  <symbol id="art-circuit" viewBox="0 0 280 120" overflow="visible">
+    <path class="t" d="M64 38v44l42-22z"/>
+    <path class="l" d="M64 38v44l42-22zM106 60h17M36 50h28M36 70h28M70 50h7M70 70h7M73.5 66.5v7M36 70v38h140V60h34"/>
+    <path class="l" d="M140 20h70v8l-6 3l12 5l-12 5l12 5l-12 5l6 3v8v4l-6 3l12 5l-12 5l12 5l-12 5l6 3v6M200 98h20M204 102h12M208 106h4"/>
+    <path class="l" d="M123 44v32" style="stroke-width:3.5"/>
+    <path class="w" d="M140 -480V46H130V74H140V600"/>
+    <circle class="c" cx="140" cy="20" r="4"/>
+  </symbol>
+  <symbol id="art-transistor" viewBox="0 0 280 120" overflow="visible">
+    <path class="t" d="M26 80h90q-2 22-20 22H42q-16 0-16-16zM254 80h-90q2 22 20 22h54q16 0 16-16z"/>
+    <path class="l" d="M0 80h280M26 80v6q0 16 16 16h54q18 0 20-22M254 80v6q0 16-16 16h-54q-18 0-20-22"/>
+    <path class="l" d="M56 40v40M74 40v40M206 40v40M224 40v40M114 40q-14 12-17 40M166 40q14 12 17 40"/>
+    <path class="c" d="M116 40h48v34h-48z"/>
+    <path class="w" d="M140 -480V42"/>
+    <g class="c"><circle cx="124" cy="89" r="2.3"/><circle cx="132" cy="89" r="2.3"/><circle cx="140" cy="89" r="2.3"/><circle cx="148" cy="89" r="2.3"/><circle cx="156" cy="89" r="2.3"/></g>
+  </symbol>
+</svg>
+
+<header class="top wrap">
+  <a class="name" href="#home">Jeonghoon Lee</a>
+  <nav aria-label="Pages">
+    <a href="#projects">Projects</a>
+    <a href="#cv">CV</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= Home ================= -->
+<section class="view on" id="home">
+  <div class="open wrap pair">
+    <h1>Jeonghoon Lee <span lang="ko">이정훈</span></h1>
+    <p>Electrical engineering student at KAIST, graduating in August 2027</p>
+    <div>
+      <p class="lead">I work on hardware and on the software that runs on it. So far I’ve done a project at five different layers of a computer, from a single transistor up to a language model. Most of them came down to one question: why doesn’t the result match the design?</p>
+      <p class="buttons"><a class="button full" href="Jeonghoon_Lee_CV.pdf">Download CV (PDF)</a><a class="button" href="mailto:jhlee0211@kaist.ac.kr">Email</a></p>
+    </div>
+  </div>
+
+  <div class="part wrap">
+    <h2>Selected work</h2>
+    <ol class="stack">
+      <li class="pair">
+        <div class="band b1"><svg aria-hidden="true"><use href="#art-model"/></svg><span>AI model</span></div>
+        <div class="say">
+          <h3><a href="#language-model">How few bits a language model needs</a></h3>
+          <p>Llama 3.2 works almost as well with <span class="nb">6-bit</span> weights as with <span class="nb">32-bit</span> ones. At 4&nbsp;bits, simple rounding breaks it.</p>
+          <p class="soft">EPIC Lab, KAIST, 2026</p>
+        </div>
+      </li>
+      <li class="pair">
+        <div class="band b2"><svg aria-hidden="true"><use href="#art-firmware"/></svg><span>Firmware</span></div>
+        <div class="say">
+          <h3><a href="#door-handle">Telling rain from a hand on a car door</a></h3>
+          <p>One line drawn through the sensor data replaced three separate limits and passed all six tests.</p>
+          <p class="soft">Internship at Hyundai Motor, 2025 to 2026</p>
+        </div>
+      </li>
+      <li class="pair">
+        <div class="band b3"><svg aria-hidden="true"><use href="#art-processor"/></svg><span>Processor</span></div>
+        <div class="say">
+          <h3><a href="#processor">A <span class="nb">RISC-V</span> processor with a cache</a></h3>
+          <p>Adding the cache cut a sorting program from 66,388 clock cycles to 27,587.</p>
+          <p class="soft">Course project, 2026</p>
+        </div>
+      </li>
+      <li class="pair">
+        <div class="band b4"><svg aria-hidden="true"><use href="#art-circuit"/></svg><span>Circuit</span></div>
+        <div class="say">
+          <h3><a href="#regulator">A voltage regulator, from schematic to test bench</a></h3>
+          <p>Designed and laid out in a 0.18&nbsp;&micro;m process. On the bench, a chip with the same circuit came within 1.3&nbsp;mV of the simulation.</p>
+          <p class="soft">Course project, team of two, 2026</p>
+        </div>
+      </li>
+      <li class="pair">
+        <div class="band b5"><svg aria-hidden="true"><use href="#art-transistor"/></svg><span>Transistor</span></div>
+        <div class="say">
+          <h3><a href="#transistor">Why a short transistor won’t switch off</a></h3>
+          <p>In simulation, cutting the gate from 50&nbsp;nm to 22&nbsp;nm made it leak about a billion times more.</p>
+          <p class="soft">Course project, 2026</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="part wrap">
+    <h2>News</h2>
+    <ul class="rows">
+      <li class="pair"><p class="when">Dec 2026</p><p class="what">A paper I co-authored won an <a href="https://ksae.org/bbs/?code=notice&amp;mode=view&amp;number=71839">Outstanding Paper Award</a> from the Korean Society of Automotive Engineers.</p></li>
+      <li class="pair"><p class="when">Dec 2026</p><p class="what">Finished testing a voltage regulator and a temperature sensor on the bench.</p></li>
+      <li class="pair"><p class="when">Jun 2026</p><p class="what">Went to the IEIE summer conference in Jeju on a research grant from KAIST’s School of Electrical Engineering.</p></li>
+      <li class="pair"><p class="when">Mar 2026</p><p class="what">Joined EPIC Lab to study how language models can be compressed.</p></li>
+      <li class="pair"><p class="when">Sep 2025</p><p class="what">Started a six-month internship at Hyundai Motor.</p></li>
+      <li class="pair"><p class="when">Jun 2025</p><p class="what">Joined WIT Lab for the summer to work with motion sensors.</p></li>
+      <li class="pair"><p class="when">Feb 2025</p><p class="what">Finished my military service and joined VLSI Lab to study phase-locked loops.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= Projects ================= -->
+<section class="view" id="projects">
+  <div class="head wrap"><h1>Projects</h1></div>
+
+  <article class="job wrap pair" id="language-model">
+    <div>
+      <div class="band b1"><svg aria-hidden="true"><use href="#art-model"/></svg><span>AI model</span></div>
+      <p class="soft">Undergraduate research at EPIC Lab, KAIST<br>Mar to Jun 2026<br>PyTorch</p>
+    </div>
+    <div class="words">
+      <h2>How few bits a language model needs</h2>
+      <p>Storing a model’s weights in fewer bits saves memory, up to a point. I measured where that point is for Llama 3.2 1B. Six bits cost almost nothing. Four bits broke it.</p>
+      <p>I then tried HAWQ-V2, a method built for image networks that gives sensitive layers 8&nbsp;bits and the rest 4. At the same <span class="nb">6-bit</span> average, it did worse than using 6&nbsp;bits everywhere. GPTQ, which was made for language models, did much better: on a <span class="nb">7-billion</span>-parameter Llama, 4&nbsp;bits scored 5.84 against 5.68 for the original.</p>
+      <figure class="fig bars">
+        <table>
+          <caption>Perplexity of Llama 3.2 1B (lower is better)</caption>
+          <tr style="--v:.3123"><th scope="row">Original, 32&nbsp;bits</th><td>9.22</td></tr>
+          <tr style="--v:.3130"><th scope="row">8&nbsp;bits</th><td>9.24</td></tr>
+          <tr style="--v:.3208"><th scope="row">6&nbsp;bits</th><td>9.47</td></tr>
+          <tr style="--v:.3587"><th scope="row">Mixed 4 and 8&nbsp;bits, 6 on average</th><td>10.59</td></tr>
+          <tr class="it" style="--v:1"><th scope="row">4&nbsp;bits</th><td>29.52</td></tr>
+        </table>
+        <p class="soft">Perplexity is how surprised the model is by real text, here the WikiText-2 test set.</p>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job wrap pair" id="door-handle">
+    <div>
+      <div class="band b2"><svg aria-hidden="true"><use href="#art-firmware"/></svg><span>Firmware</span></div>
+      <p class="soft">Internship at Hyundai Motor, Namyang R&amp;D Center<br>Sep 2025 to Feb 2026<br>C, Python, Simulink</p>
+    </div>
+    <div class="words">
+      <h2>Telling rain from a hand on a car door</h2>
+      <p>Some car doors unlock when you touch the handle, and to a sensor, running water can look like a hand. The handle I worked on had two sensors, judged by three limits that had been set by trial and error.</p>
+      <p>I wrote a Python tool that plots both sensors live, recorded bare hands, gloves and water, and ran clustering on the data. One straight line could do the job of all three limits. I then moved the algorithm from Simulink into C firmware.</p>
+      <p>The paper I co-authored on this work <a href="https://ksae.org/bbs/?code=notice&amp;mode=view&amp;number=71839">won an Outstanding Paper Award</a>.</p>
+      <figure class="fig six">
+        <table>
+          <caption>Test conditions passed</caption>
+          <tr><th scope="row">Existing system</th><td>1 of 6</td><td class="set" aria-hidden="true"><i class="ok"></i><i></i><i></i><i></i><i></i><i></i></td></tr>
+          <tr class="it"><th scope="row">New logic</th><td>6 of 6</td><td class="set" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></td></tr>
+        </table>
+        <p class="soft">In the other five, the existing system failed on and off.</p>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job wrap pair" id="processor">
+    <div>
+      <div class="band b3"><svg aria-hidden="true"><use href="#art-processor"/></svg><span>Processor</span></div>
+      <p class="soft">Computer architecture course, KAIST<br>Mar to Jun 2026<br>Verilog, ModelSim</p>
+    </div>
+    <div class="words">
+      <h2>A <span class="nb">RISC-V</span> processor with a cache</h2>
+      <p>I built a <span class="nb">RISC-V</span> processor in Verilog, first as a simple version and then pipelined. Every trip to main memory took eight cycles, so I added a small cache. It had the right data ready 87% of the time, and a sorting program ran in less than half the cycles.</p>
+      <p>I debugged it by reading waveforms. One bug was a cache controller that skipped a flag. Another was a pipeline register with its bits in the wrong place.</p>
+      <figure class="fig bars">
+        <table>
+          <caption>Cycles to run the sorting program</caption>
+          <tr style="--v:1"><th scope="row">Without the cache</th><td>66,388</td></tr>
+          <tr class="it" style="--v:.4155"><th scope="row">With the cache</th><td>27,587</td></tr>
+        </table>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job wrap pair" id="regulator">
+    <div>
+      <div class="band b4"><svg aria-hidden="true"><use href="#art-circuit"/></svg><span>Circuit</span></div>
+      <p class="soft">Chip design course, KAIST, team of two<br>Sep to Dec 2026<br>Cadence Virtuoso, Calibre, KiCad</p>
+    </div>
+    <div class="words">
+      <h2>A voltage regulator, from schematic to test bench</h2>
+      <p>With a partner, I designed a voltage regulator and a temperature sensor in a 0.18&nbsp;&micro;m process, from schematic to finished layout, and a circuit board for testing them.</p>
+      <p>Once the layout was in the simulation, the regulator took more than twice as long to start. The cause was the wiring. The metal feeding the big output transistor had about as much resistance as the transistor itself, and its gate had picked up 0.84&nbsp;pF of extra capacitance.</p>
+      <p>On the bench, a chip with the same circuit read 40 to 50&nbsp;mV low on the oscilloscope. That is about the scope’s own error, so I checked with a multimeter. It read 1.500&nbsp;V, within 1.3&nbsp;mV of the simulation.</p>
+      <figure class="fig bars">
+        <table>
+          <caption>Regulator start-up time, simulated</caption>
+          <tr style="--v:.4419"><th scope="row">Schematic</th><td>1.9&nbsp;&micro;s</td></tr>
+          <tr class="it" style="--v:1"><th scope="row">After layout</th><td>4.3&nbsp;&micro;s</td></tr>
+        </table>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job wrap pair" id="transistor">
+    <div>
+      <div class="band b5"><svg aria-hidden="true"><use href="#art-transistor"/></svg><span>Transistor</span></div>
+      <p class="soft">Chip fabrication course, KAIST<br>Sep to Dec 2026<br>Silvaco TCAD</p>
+    </div>
+    <div class="words">
+      <h2>Why a short transistor won’t switch off</h2>
+      <p>I simulated a 28&nbsp;nm-class transistor and changed one thing, the length of its gate. At 50&nbsp;nm it switched off cleanly. At 22&nbsp;nm it leaked about a billion times more.</p>
+      <p>The insulator under the gate was the cause. At 5&nbsp;nm it was too thick for a gate that short, so the gate lost control of the current beneath it. Before trusting that answer, I checked the simulation itself: the currents balanced and every warning had an explanation.</p>
+      <figure class="fig dots">
+        <table>
+          <caption>Leakage when switched off, by gate length</caption>
+          <tr style="--v:.0041"><th scope="row">50&nbsp;nm</th><td>1.1 &times; 10<sup>&minus;14</sup> A/&micro;m</td></tr>
+          <tr style="--v:.689"><th scope="row">28&nbsp;nm</th><td>1.6 &times; 10<sup>&minus;8</sup> A/&micro;m</td></tr>
+          <tr class="it" style="--v:1"><th scope="row">22&nbsp;nm</th><td>1.0 &times; 10<sup>&minus;5</sup> A/&micro;m</td></tr>
+        </table>
+        <p class="soft">Log scale, from 10<sup>&minus;14</sup> to 10<sup>&minus;5</sup>: each ninth of the line is ten times more.</p>
+      </figure>
+    </div>
+  </article>
+
+  <div class="part wrap">
+    <h2>Smaller projects</h2>
+    <ul class="rows">
+      <li class="pair"><p class="when">Summer 2025</p><p class="what"><b>Motion sensor link.</b> Connected a motion sensor to an STM32 microcontroller over I2C and UART, at WIT Lab.</p></li>
+      <li class="pair"><p class="when">Spring 2025</p><p class="what"><b>Phase-locked loop model.</b> Modeled a charge-pump loop in Simulink and designed its loop filter, at VLSI Lab.</p></li>
+      <li class="pair"><p class="when">Spring 2025</p><p class="what"><b>Two calculators.</b> Built one on an <span class="nb">8-bit</span> microcontroller and one from logic chips.</p></li>
+      <li class="pair"><p class="when">Summer 2023</p><p class="what"><b>Speech clean-up.</b> Tested neural networks that remove noise from speech, at Smart Sound Systems Lab.</p></li>
+      <li class="pair"><p class="when">2023</p><p class="what"><b>Unix shell in C.</b> It starts programs, redirects their input and output, and handles signals.</p></li>
+      <li class="pair"><p class="when">2023</p><p class="what"><b>Customer database in C.</b> Hash tables look customers up by name or by ID.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CV ================= -->
+<section class="view" id="cv">
+  <div class="head wrap">
+    <h1>CV</h1>
+    <p><a class="button full" href="Jeonghoon_Lee_CV.pdf">Download CV (PDF)</a></p>
+  </div>
+
+  <div class="part wrap">
+    <h2>Education</h2>
+    <ul class="rows">
+      <li class="pair"><p class="when">2021 to 2027</p><div class="what"><p><b>B.S. in Electrical Engineering, KAIST</b></p><p>Expected in August 2027</p></div></li>
+      <li class="pair"><p class="when">2017 to 2021</p><div class="what"><p><b>IB Diploma, Frankfurt International School, Germany</b></p><p>45 of 45 points</p></div></li>
+    </ul>
+  </div>
+
+  <div class="part wrap">
+    <h2>Experience</h2>
+    <ul class="rows">
+      <li class="pair"><p class="when">Mar to Jun 2026</p><div class="what"><p><b>Undergraduate researcher, EPIC Lab, KAIST</b></p><p>Compressed Llama language models to between 4 and 8&nbsp;bits and measured what each step cost.</p></div></li>
+      <li class="pair"><p class="when">Sep 2025 to Feb 2026</p><div class="what"><p><b>Embedded system engineer intern, Hyundai Motor</b></p><p>Wrote firmware and test tools for a touch sensor, and presented the results to suppliers and to the head of the research center.</p></div></li>
+      <li class="pair"><p class="when">Jun to Aug 2025</p><div class="what"><p><b>Undergraduate intern, WIT Lab, KAIST</b></p><p>Connected a motion sensor to an STM32 microcontroller.</p></div></li>
+      <li class="pair"><p class="when">Feb to Jun 2025</p><div class="what"><p><b>Undergraduate researcher, VLSI Lab, KAIST</b></p><p>Modeled a charge-pump phase-locked loop in Simulink.</p></div></li>
+      <li class="pair"><p class="when">Aug 2023 to Feb 2025</p><div class="what"><p><b>Signals intelligence operator, Republic of Korea Army</b></p><p>Military service, finished as a sergeant.</p></div></li>
+      <li class="pair"><p class="when">Jun to Aug 2023</p><div class="what"><p><b>Undergraduate intern, Smart Sound Systems Lab, KAIST</b></p><p>Tested neural networks that remove noise from speech.</p></div></li>
+    </ul>
+  </div>
+
+  <div class="part wrap">
+    <h2>Publication</h2>
+    <ul class="rows">
+      <li class="pair"><p class="when">Nov 2026</p><div class="what"><p><b lang="ko">도어 핸들 하이브리드 터치 센서 물·인체 구분 감지 알고리즘 개발</b></p><p>An algorithm that tells water from a human touch on a door handle with two sensors. KSAE 2026 Autumn Conference, pages 1442 to 1449, oral presentation. I am one of 14 authors. <a href="https://ksae.org/bbs/?code=notice&amp;mode=view&amp;number=71839">Outstanding Paper Award</a>.</p></div></li>
+    </ul>
+  </div>
+
+  <div class="part wrap">
+    <h2>Awards</h2>
+    <ul class="rows">
+      <li class="pair"><p class="when">2026</p><p class="what">Undergraduate Research Grant, School of Electrical Engineering, KAIST. One of nine students.</p></li>
+      <li class="pair"><p class="when">Spring 2025</p><p class="what">Dean’s List, College of Engineering, KAIST</p></li>
+    </ul>
+  </div>
+
+  <div class="part wrap">
+    <h2>Skills</h2>
+    <ul class="rows">
+      <li class="pair"><p class="when">Programming</p><p class="what">Python (PyTorch, Hugging Face, pandas), C and C++, Java, MATLAB and Simulink, Verilog, CUDA</p></li>
+      <li class="pair"><p class="when">Chips and boards</p><p class="what">Cadence Virtuoso, Calibre, ModelSim, Silvaco TCAD, KiCad</p></li>
+      <li class="pair"><p class="when">Languages</p><p class="what">Korean (native), English (fluent), German (B2)</p></li>
+    </ul>
+  </div>
+
+  <div class="part wrap">
+    <h2>Activities</h2>
+    <ul class="rows">
+      <li class="pair"><p class="when">2021 to now</p><p class="what">Second violin, KAIST Orchestra. Section leader in 2022.</p></li>
+      <li class="pair"><p class="when">Spring 2025</p><p class="what">Buddy for new international students at KAIST</p></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap"><span>&copy; 2026 Jeonghoon Lee</span><a href="mailto:jhlee0211@kaist.ac.kr">jhlee0211@kaist.ac.kr</a></footer>
+
+<script>
+// Home, Projects and CV live in this one file. The address after # picks what to show.
+{
+  const views = [...document.querySelectorAll('.view')], tabs = [...document.querySelectorAll('.top nav a')], left = {};
+  let now = 'home';
+  const show = (id, back) => {
+    const spot = document.getElementById(id) || views[0], view = spot.closest('.view');
+    if (!view) return;
+    views.forEach(v => v.classList.toggle('on', v === view));
+    document.body.classList.toggle('at-home', view.id === 'home');
+    tabs.forEach(t => t.hash === '#' + view.id ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
+    document.title = view.id === 'home' ? 'Jeonghoon Lee' : view.querySelector('h1').textContent + ', Jeonghoon Lee';
+    now = id;
+    if (back) scrollTo(0, left[id] || 0);
+    else if (spot === view) scrollTo(0, 0);
+    else spot.scrollIntoView();
+    if (!back) {
+      const head = spot.querySelector('h1,h2');
+      head.tabIndex = -1;
+      head.focus({ preventScroll: true });
+    }
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    left[now] = scrollY;
+    const id = a.hash.slice(1);
+    try { history.pushState(null, '', a.hash); } catch {}
+    show(id);
+  });
+  addEventListener('popstate', () => { show(location.hash.slice(1) || 'home', true); });
+  if (location.hash) show(location.hash.slice(1));
+
+  // Hide the download buttons online if the PDF is not in the same folder as this page.
+  const pdf = [...document.querySelectorAll('a[href$=".pdf"]')];
+  if (location.protocol === 'https:') fetch(pdf[0].href, { method: 'HEAD' }).then(r => pdf.forEach(a => { a.hidden = !r.ok; })).catch(() => {});
+}
+</script>
+</body>
+</html>
