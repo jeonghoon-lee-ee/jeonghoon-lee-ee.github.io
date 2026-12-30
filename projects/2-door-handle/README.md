@@ -1,14 +1,37 @@
 # Telling rain from a hand on a car door
 
-Internship at Hyundai Motor, Namyang R&D Center, September 2025 to February 2026. C, Python, Simulink.
+Internship at Hyundai Motor, Namyang R&D Center, September 2025 to February 2026. C, MPLAB X, Jython, Simulink.
 
-Some car doors unlock when you touch the handle, and to a sensor, running water can look like a hand. The handle I worked on had two sensors, judged by three limits that had been set by trial and error.
+Some car doors unlock when you touch the handle, and to a sensor, running water can look like a hand. The handle I worked on had two sensors, judged by three limits that had been set by trial and error. It still got confused, and the parts supplier's logic was a black box.
 
-I wrote a Python tool that plots both sensors live, recorded bare hands, gloves and water, and ran clustering on the data. One straight line could do the job of all three limits. I then moved the algorithm from Simulink into C firmware.
+**So I built a testbed to see inside.** The supplier gave us the sensor module, a custom circuit board (PCB) with a flexible sensing board (FPCB). I connected it to a PC through a circuit debugger and wrote C firmware in MPLAB X to read both sensors.
+
+Getting that far took two of my six months. Libraries clashed, and one sensor chip's driver had to be ported register by register. I drew on what my programming structures course had taught me about computer systems: memory, pointers, and how C code is compiled and linked.
+
+The live plots came after that. A script in Jython, a version of Python that runs on Java, reads the firmware's variables straight from the chip's memory. I moved the touch algorithm over from Simulink, recorded bare hands, gloves and water, and ran clustering on the data. One straight line could do the job of all three limits.
 
 **The algorithm has been approved for mass production from 2028, on cars with [flush door handles](https://www.hyundaimotorgroup.com/ko/tag/flush-door-handle).** These sit level with the body and come out when you need them.
 
+## The testbed
+
+![The parts of the testbed, from the sensor module to the plots on the PC](figures/testbed.svg)
+
 ![The handle on the bench, wired to the debugger that sends its readings to the computer](figures/bench.jpg)
+
+The handle on the bench, with the debugger at the top left.
+
+I built it in this order. The first three steps took two of the six months.
+
+1. **Toolchain.** The touch libraries came from an older framework that clashed with the current one, and some packages were missing. I tracked them down until the project would build.
+2. **Debugger.** I entered the board's wiring in MPLAB X from the supplier's drawings and connected the debugger, so the PC can watch variables while the chip runs. The firmware marks those variables `volatile`, so their latest values are always in memory.
+3. **Sensor driver.** The inductive sensor has its own chip, made by a different company than the microcontroller. I worked through its registers in the datasheet and ported its driver, so that the two can talk over I2C.
+4. **Live plots.** MPLAB X runs scripts in Jython. Mine finds each variable's address, reads it from the chip's memory through the debugger, and draws both sensors over time and against each other. My mentor suggested the second view.
+
+![The live view of both sensors](figures/live-view.png)
+
+The live view shows both sensors over time, with the touch decision at the bottom. On the right, the blue line is the limit. The red dashed lines are a small margin that keeps the decision from flickering.
+
+A new FPCB can be tested right away with the same firmware, as long as the chips stay the same. I also wrote a setup guide and a manual for the lab.
 
 ## Why it takes two sensors
 
@@ -31,10 +54,6 @@ Each point is one reading, with the capacitive sensor across and the inductive s
 ![The combined signal for a bare hand, a ski glove, water, and a bare hand under water](figures/four-conditions-result.png)
 
 The combined signal over time. Water on its own never reaches the limit, and every kind of touch does.
-
-![The live view of both sensors](figures/live-view.png)
-
-The live view shows both sensors over time, with the touch decision at the bottom. On the right, the blue line is the limit. The red dashed lines are a small margin that keeps the decision from flickering.
 
 ## Three problems in the signals
 
@@ -82,4 +101,4 @@ KSAE 2026 Autumn Conference, 26AKSAE_E063, pages 1442 to 1449, oral presentation
 
 ## Where the figures come from
 
-The map of touches and water, the live view and the test results are Figures 11 to 13 of the paper (Copyright 2026 KSAE). The others are from my final internship presentation, and my mentor at Hyundai Motor approved them for my portfolio. The firmware, the Python tool and the recordings belong to Hyundai Motor, so they aren't here.
+The map of touches and water, the live view and the test results are Figures 11 to 13 of the paper (Copyright 2026 KSAE). The others are from my final internship presentation, and my mentor at Hyundai Motor approved them for my portfolio. I drew the diagram of the testbed for this page. The firmware, the plotting script and the recordings belong to Hyundai Motor, so they aren't here.
